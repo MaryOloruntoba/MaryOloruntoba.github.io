@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mary Oloruntoba — Project & Operations Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff;
+    --bg2: #f8f8f6;
+    --bg3: #f0efe9;
+    --text: #1a1a1a;
+    --text2: #555550;
+    --text3: #888880;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --purple: #534AB7;
+    --teal: #1D9E75;
+    --blue: #185FA5;
+    --purple-light: #EEEDFE;
+    --teal-light: #E1F5EE;
+    --blue-light: #E6F1FB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --bg2: #222220;
+      --bg3: #2a2a28;
+      --text: #f0f0ec;
+      --text2: #aaa89e;
+      --text3: #666660;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.18);
+      --purple-light: #26215C;
+      --teal-light: #04342C;
+      --blue-light: #042C53;
+    }
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav { border-bottom: 0.5px solid var(--border); padding: 16px 0; position: sticky; top: 0; background: var(--bg); z-index: 100; }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+  .nav-name { font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { font-size: 13px; color: var(--text3); text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero { padding: 64px 0 48px; }
+  .hero-photo-row { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+  .hero-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; color: var(--purple); flex-shrink: 0; overflow: hidden; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-photo-placeholder { width: 72px; height: 72px; border-radius: 50%; background: var(--purple-light); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: var(--purple); flex-shrink: 0; border: 2px solid var(--border); }
+  .hero-available { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--teal); background: var(--teal-light); padding: 4px 10px; border-radius: 20px; }
+  .hero-available::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .hero h1 { font-size: 36px; font-weight: 600; line-height: 1.2; margin-bottom: 12px; }
+  .hero-headline { font-size: 18px; color: var(--text2); margin-bottom: 24px; line-height: 1.6; }
+  .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid var(--border2); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: none; background: var(--bg); transition: background 0.15s; }
+  .btn:hover { background: var(--bg3); }
+  .btn-primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .btn-primary:hover { background: #4540a0; border-color: #4540a0; }
+
+  /* SECTIONS */
+  section { padding: 48px 0; border-top: 0.5px solid var(--border); }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 20px; }
+  .about-text p { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 14px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .location-note { font-size: 13px; color: var(--text3); margin-top: 16px; }
+
+  /* TOOLS */
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool { font-size: 12px; padding: 5px 12px; border: 0.5px solid var(--border2); border-radius: 20px; color: var(--text2); background: var(--bg2); }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 16px; }
+  .project-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); transition: border-color 0.15s, box-shadow 0.15s; cursor: pointer; }
+  .project-card:hover { border-color: var(--border2); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .project-accent { height: 4px; }
+  .project-body { padding: 20px 24px; }
+  .project-type { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+  .project-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .project-desc { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .expand-hint { font-size: 12px; color: var(--text3); display: flex; align-items: center; gap: 4px; }
+  .expand-arrow { transition: transform 0.2s; display: inline-block; }
+  .project-card.open .expand-arrow { transform: rotate(90deg); }
+
+  /* DETAIL */
+  .detail { display: none; padding: 0 24px 24px; border-top: 0.5px solid var(--border); }
+  .project-card.open .detail { display: block; }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 20px 0; }
+  .stat { background: var(--bg2); border-radius: 8px; padding: 12px 14px; }
+  .stat-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+  .stat-value { font-size: 20px; font-weight: 600; color: var(--text); }
+  .detail-section { margin-top: 20px; }
+  .detail-section h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .detail-section p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+  .deliverables { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .deliverables li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text2); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .dot-purple { background: var(--purple); }
+  .dot-teal { background: var(--teal); }
+  .dot-blue { background: var(--blue); }
+
+  /* NOTION BOARD */
+  .notion-board { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 12px; }
+  .notion-cols { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .notion-col-head { padding: 8px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 0.5px solid var(--border); }
+  .col-backlog { background: #EAF3DE; color: #3B6D11; }
+  .col-notstarted { background: var(--bg3); color: var(--text3); }
+  .col-inprogress { background: var(--blue-light); color: var(--blue); }
+  .col-complete { background: var(--teal-light); color: var(--teal); }
+  @media (prefers-color-scheme: dark) {
+    .col-backlog { background: #173404; color: #97C459; }
+    .col-notstarted { background: #2C2C2A; color: #888780; }
+    .col-inprogress { background: #042C53; color: #85B7EB; }
+    .col-complete { background: #04342C; color: #5DCAA5; }
+  }
+  .notion-items { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .notion-item { padding: 5px 8px; border-radius: 5px; background: var(--bg2); color: var(--text2); font-size: 11px; line-height: 1.4; }
+  .notion-more { font-size: 10px; color: var(--text3); padding: 0 8px 8px; font-style: italic; }
+
+  /* CERTIFICATIONS */
+  .certs-list { display: flex; flex-direction: column; gap: 10px; }
+  .cert { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 0.5px solid var(--border); border-radius: 10px; background: var(--bg2); }
+  .cert-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .cert-icon-purple { background: var(--purple-light); }
+  .cert-icon-teal { background: var(--teal-light); }
+  .cert-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .cert-issuer { font-size: 12px; color: var(--text3); }
+
+  /* FOOTER */
+  footer { padding: 40px 0; border-top: 0.5px solid var(--border); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a { font-size: 13px; color: var(--text3); text-decoration: none; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-note { font-size: 12px; color: var(--text3); margin-top: 8px; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .notion-cols { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-name">Mary Oloruntoba</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero" id="home">
+    <div class="hero-photo-row">
+      <!-- Replace the div below with: <img src="photo.jpg" alt="Mary Oloruntoba" class="hero-photo"> once you upload your headshot -->
+      <div class="hero-photo-placeholder">MO</div>
+      <div class="hero-available">Open to opportunities</div>
+    </div>
+    <h1>Mary Oloruntoba</h1>
+    <p class="hero-headline">Project & Operations Manager · Google PM Certified<br>Building structure, coordinating teams, and delivering outcomes that ship.</p>
+    <div class="hero-links">
+      <a href="mailto:maryoloruntoba22@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="https://www.linkedin.com/in/mary-oloruntoba" class="btn" target="_blank">LinkedIn</a>
+      <a href="#projects" class="btn">View projects</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <p class="section-label">About</p>
+    <div class="about-text">
+      <p>I am a Project and Operations Manager who builds structure where there is none and keeps teams moving when things get complicated. I hold a B.Sc. in Agricultural Economics from the University of Ibadan and a Google Project Management Certificate, and I have spent the last year turning that foundation into real, hands-on experience — leading product sprints, managing budgets, coordinating teams, and delivering outcomes that actually ship.</p>
+      <p>I am detail-oriented without being rigid, collaborative without losing ownership, and organised enough to manage complexity without making it everyone else's problem. I work well in lean, fast-moving environments and take the work seriously — from the first brief to the final review.</p>
+      <p>My background sits at an unusual intersection: agricultural economics, project management, and operational coordination. That combination gives me both analytical grounding and practical execution skills — I understand systems, I understand people, and I know how to get things from idea to done.</p>
+    </div>
+    <p class="location-note">📍 Ibadan, Nigeria &nbsp;·&nbsp; Open to remote roles globally</p>
+
+    <div style="margin-top: 32px;">
+      <p class="section-label">Tools & skills</p>
+      <div class="tools-grid">
+        <span class="tool">Monday.com</span>
+        <span class="tool">Asana</span>
+        <span class="tool">Notion</span>
+        <span class="tool">Google Workspace</span>
+        <span class="tool">Slack</span>
+        <span class="tool">Microsoft Office</span>
+        <span class="tool">Agile methodology</span>
+        <span class="tool">Waterfall</span>
+        <span class="tool">Risk management</span>
+        <span class="tool">Stakeholder management</span>
+        <span class="tool">Budget tracking</span>
+        <span class="tool">Process documentation</span>
+        <span class="tool">Vendor coordination</span>
+        <span class="tool">Cross-functional teams</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-list">
+
+      <!-- VENDLY -->
+      <div class="project-card" id="card-vendly" onclick="toggleCard('vendly')">
+        <div class="project-accent" style="background: var(--purple);"></div>
+        <div class="project-body">
+          <p class="project-type">Product sprint · FUSE Bootcamp Capstone</p>
+          <h3 class="project-title">Vendly — Hyperlocal Commerce Platform</h3>
+          <p class="project-desc">Led a 7-person cross-functional team to take a hyperlocal commerce platform from zero to interactive prototype in a 4-week sprint — building all project infrastructure from scratch.</p>
+          <div class="project-tags">
+            <span class="tag tag-purple">Lead PM</span>
+            <span class="tag tag-purple">4-week sprint</span>
+            <span class="tag tag-purple">7-person team</span>
+            <span class="tag tag-purple">Monday.com</span>
+          </div>
+          <p class="expand-hint">View case study <span class="expand-arrow">›</span></p>
+        </div>
+        <div class="detail">
+          <div class="stats-row">
+            <div class="stat"><p class="stat-label">Team size</p><p class="stat-value">7</p></div>
+            <div class="stat"><p class="stat-label">Duration</p><p class="stat-value">4 wks</p></div>
+            <div class="stat"><p class="stat-label">Screens</p><p class="stat-value">20+</p></div>
+            <div class="stat"><p class="stat-label">Milestones</p><p class="stat-value">100%</p></div>
+          </div>
+          <div class="detail-section">
+            <h4>The challenge</h4>
+            <p>No prior workflow existed. I joined as Lead PM for a 7-person cross-functional team — designers, developers, and researchers — with a 4-week sprint, a product to build, and no structure in place. My job was to create order from nothing and keep the team delivering.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What I delivered</h4>
+            <ul class="deliverables">
+              <li><span class="dot dot-purple"></span>Project Charter and Brief — scope, goals, team roles, and timeline</li>
+              <li><span class="dot dot-purple"></span>Full task breakdown with owners, deadlines, and sprint milestones</li>
+              <li><span class="dot dot-purple"></span>Live Monday.com tracker — daily updates, risk log, full status visibility</li>
+              <li><span class="dot dot-purple"></span>20+ interactive screens, 3 user personas, competitive analysis</li>
+              <li><span class="dot dot-purple"></span>Design system documentation — every sprint milestone met on time</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>How I worked</h4>
+            <p>Weekly syncs kept the team aligned. Daily Monday.com updates meant blockers were visible before they became delays. I managed stakeholder communication, resolved a mid-sprint design disagreement by reframing it around user requirements, and maintained the pace through all four weeks without scope creep.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLARITY BLUEPRINT -->
+      <div class="project-card" id="card-clarity" onclick="toggleCard('clarity')">
+        <div class="project-accent" style="background: var(--teal);"></div>
+        <div class="project-body">
+          <p class="project-type">Digital course launch · PM simulation</p>
+          <h3 class="project-title">The Clarity Blueprint — Course Launch</h3>
+          <p class="project-desc">End-to-end project management for a 6-week digital course launch — from client brief to go-live, with a full documentation suite covering planning, risk, communication, and post-launch review.</p>
+          <div class="project-tags">
+            <span class="tag tag-teal">Project Manager</span>
+            <span class="tag tag-teal">6 weeks</span>
+            <span class="tag tag-teal">46 tasks planned</span>
+            <span class="tag tag-teal">9 risks logged</span>
+          </div>
+          <p class="expand-hint">View case study <span class="expand-arrow">›</span></p>
+        </div>
+        <div class="detail">
+          <div class="stats-row">
+            <div class="stat"><p class="stat-label">Duration</p><p class="stat-value">6 wks</p></div>
+            <div class="stat"><p class="stat-label">Tasks planned</p><p class="stat-value">46</p></div>
+            <div class="stat"><p class="stat-label">Risks logged</p><p class="stat-value">9</p></div>
+            <div class="stat"><p class="stat-label">Deliverables</p><p class="stat-value">6</p></div>
+          </div>
+          <div class="detail-section">
+            <h4>The challenge</h4>
+            <p>The client had a coaching methodology, a ready audience, and a hard launch date of June 8 — but no project plan, no timeline, no tracking system, and a 3-person team with no clarity on individual responsibilities. The project needed to go from complete chaos to full operational clarity in 6 weeks.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What I delivered</h4>
+            <ul class="deliverables">
+              <li><span class="dot dot-teal"></span>Project Brief — single source of truth for scope, team, timeline, and success criteria</li>
+              <li><span class="dot dot-teal"></span>46-task breakdown across 6 weeks — each with owner, start date, and due date</li>
+              <li><span class="dot dot-teal"></span>Live Monday.com tracker — grouped by week, with status and priority columns</li>
+              <li><span class="dot dot-teal"></span>9-point risk log — likelihood, impact rating, and mitigation strategy per risk</li>
+              <li><span class="dot dot-teal"></span>Weekly Friday check-in template — progress, blockers, and team morale tracking</li>
+              <li><span class="dot dot-teal"></span>Post-launch review template — results, lessons learned, risk log review</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Key risks I flagged and mitigated</h4>
+            <p>Client content dependency (flagged at kickoff, 2-day buffer built in), copywriter tone misalignment (alignment session in Week 1), small mailing list (lead gen campaign in Weeks 1–2), and pricing resistance (early bird ₦5,000 with late fee ₦7,000 to create urgency).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENT PROJECT / VOYA -->
+      <div class="project-card" id="card-voya" onclick="toggleCard('voya')">
+        <div class="project-accent" style="background: var(--blue);"></div>
+        <div class="project-body">
+          <p class="project-type">Client project · Early-stage fintech startup</p>
+          <h3 class="project-title">Client Project — Notion Operations Tracker</h3>
+          <p class="project-desc">Built and managed a full Notion project tracker for a pre-launch fintech startup — structuring 50 tasks across four status columns with clear ownership for a distributed remote team.</p>
+          <div class="project-tags">
+            <span class="tag tag-blue">Operations PM</span>
+            <span class="tag tag-blue">50 tasks</span>
+            <span class="tag tag-blue">Notion</span>
+            <span class="tag tag-blue">Remote team</span>
+          </div>
+          <p class="expand-hint">View case study <span class="expand-arrow">›</span></p>
+        </div>
+        <div class="detail">
+          <div class="stats-row">
+            <div class="stat"><p class="stat-label">Total tasks</p><p class="stat-value">50</p></div>
+            <div class="stat"><p class="stat-label">Completed</p><p class="stat-value">9</p></div>
+            <div class="stat"><p class="stat-label">In progress</p><p class="stat-value">10</p></div>
+            <div class="stat"><p class="stat-label">Backlog</p><p class="stat-value">2</p></div>
+          </div>
+          <div class="detail-section">
+            <h4>What I built</h4>
+            <p>Joined a pre-launch fintech startup and built their entire Notion project tracker from scratch — no prior system existed. Structured 50 tasks across four status columns, assigned ownership across a distributed team, and created full visibility into what was moving, what was blocked, and what needed escalation.</p>
+          </div>
+          <div class="detail-section">
+            <h4>Tracker structure</h4>
+            <div class="notion-board">
+              <div class="notion-cols">
+                <div>
+                  <div class="notion-col-head col-backlog">Backlog (2)</div>
+                  <div class="notion-items">
+                    <div class="notion-item">Breet API Sandbox</div>
+                    <div class="notion-item">JWT Auth System</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="notion-col-head col-notstarted">Not started (29)</div>
+                  <div class="notion-items">
+                    <div class="notion-item">Payment Links</div>
+                    <div class="notion-item">Backend V1 Features</div>
+                    <div class="notion-item">UI/UX Business Flows</div>
+                    <div class="notion-item">Admin Dashboard</div>
+                    <div class="notion-item">KYC/AML Policy</div>
+                  </div>
+                  <p class="notion-more">+ 24 more tasks</p>
+                </div>
+                <div>
+                  <div class="notion-col-head col-inprogress">In progress (10)</div>
+                  <div class="notion-items">
+                    <div class="notion-item">Landing Page Live</div>
+                    <div class="notion-item">Head of Eng onboard</div>
+                    <div class="notion-item">React.js V1 Frontend</div>
+                    <div class="notion-item">Investor Outreach</div>
+                    <div class="notion-item">Partnership Formalise</div>
+                  </div>
+                  <p class="notion-more">+ 5 more tasks</p>
+                </div>
+                <div>
+                  <div class="notion-col-head col-complete">Complete (9)</div>
+                  <div class="notion-items">
+                    <div class="notion-item">Brand Identity</div>
+                    <div class="notion-item">CAC Registration</div>
+                    <div class="notion-item">Pitch Deck</div>
+                    <div class="notion-item">Design System</div>
+                    <div class="notion-item">GitHub Setup</div>
+                  </div>
+                  <p class="notion-more">+ 4 more tasks</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="detail-section">
+            <h4>What this demonstrated</h4>
+            <p>Operational thinking in a real startup environment — not a training exercise. I created structure for a distributed team that had none, maintained visibility across 50 moving parts, and ensured task ownership was clear at every stage of the build.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="certifications">
+    <p class="section-label">Certifications</p>
+    <div class="certs-list">
+      <div class="cert">
+        <div class="cert-icon cert-icon-purple">🎓</div>
+        <div>
+          <p class="cert-name">FUSE Bootcamp PM Certificate</p>
+          <p class="cert-issuer">FUSE Bootcamp · Cohort 7 · 2026</p>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon cert-icon-teal">📋</div>
+        <div>
+          <p class="cert-name">Google Project Management Certificate</p>
+          <p class="cert-issuer">Google · Coursera</p>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon cert-icon-purple">🎨</div>
+        <div>
+          <p class="cert-name">Google UX Design Certificate</p>
+          <p class="cert-issuer">Google · Coursera</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <p style="font-size:15px;color:var(--text2);margin-bottom:20px;line-height:1.7">Open to remote project management, operations, and coordination roles. Feel free to reach out.</p>
+    <div class="hero-links">
+      <a href="mailto:maryoloruntoba22@gmail.com" class="btn btn-primary">maryoloruntoba22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mary-oloruntoba" class="btn" target="_blank">LinkedIn profile</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-name">Mary Oloruntoba</p>
+        <p class="footer-note">Project & Operations Manager · Ibadan, Nigeria</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:maryoloruntoba22@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/mary-oloruntoba" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function toggleCard(id) {
+  const card = document.getElementById('card-' + id);
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.project-card').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    card.classList.add('open');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  }
+}
+</script>
+</body>
+</html>
